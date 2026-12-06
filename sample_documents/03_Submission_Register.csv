@@ -1,0 +1,13 @@
+row_id,project,document_ref,title,revision,recipient,sent_date,channel,status,follow_up_date,owner,evidence_ref,notes
+R01,P2607,P2607-C-101,Drainage layout,B,Rimba Construction,16/11/2026,Email,Sent,20/11/2026,Aina,E01,
+R02,P2607,P2607-C-101,Drainage layout,B,Rimba Construction,16/11/2026,email,Approved,,Daniel,E02,Received reply
+R03,P2607,P2607-C-101,Drainage layout,C,,,Shared folder,Ready,,Mei,E03,Latest file in folder
+R04,P2611,P2611-S-201,Foundation drawing,02,Sentosa Property,20/11/2026,Email,Approved,,Aina,E05; E06,Submission 018
+R05,P2611,P2611-CAL-007,Calculation note,A,Sentosa Property,20/11/2026,Email,Approved,,Aina,E05; E06,Submission 018 copied status
+R06,P2607,P2607-C-102,Manhole details,A,Rimba Construction,9/11/2026,WhatsApp,Sent,16/11/2026,Daniel,,Screenshot on phone
+R07,P2607,P2607-C-102,Manhole details,A,Rimba Construction,17/11/2026,Email,Resent,24/11/2026,Aina,,Follow-up or separate issue?
+R08,P2611,P2611-S-202,Column schedule,1,Sentosa Property,12/11/2026,Email,Comments received,19/11/2026,Mei,,Revise sizes at grid B
+R09,P2611,P2611-S-202,Column schedule,2,Sentosa Property,,Email,Draft,,Mei,,Not issued
+R10,P2607,P2607-RPT-003,Site report,0,Rimba Construction,21/11/2026,Email,Sent,,,,Engineer sent directly
+R11,P2611,P2611-S-203,Beam details,A,Sentosa Property,18/11/2026,Email,Rejected,25/11/2026,Mei,,Client requested clarification
+R12,P2607,P2607-C-103,Road crossing detail,A,Rimba Construction,13/11/2026,Email,Closed,,Aina,,No supporting reply in export
