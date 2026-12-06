@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+client/node_modules/
+server/node_modules/
+
+# Environment variables (keep secrets out of GitHub)
+.env
+server/.env
+client/.env
+
+# Local uploaded files (keep folder via .gitkeep, ignore actual uploads)
+server/uploads/*
+!server/uploads/.gitkeep
+
+# Build outputs & logs
+client/dist/
+client/build/
+*.log
+npm-debug.log*
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
