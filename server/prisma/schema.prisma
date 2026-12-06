@@ -3,11 +3,59 @@
 
 // Get a free hosted Postgres database in seconds: `npx create-db`
 
+
 generator client {
-  provider = "prisma-client"
-  output   = "../generated/prisma"
+  provider = "prisma-client-js"
 }
 
 datasource db {
   provider = "mysql"
+}
+
+model Project {
+  id         Int        @id @default(autoincrement())
+  code       String     @unique // e.g., "P2607", "P2611"
+  clientName String     // e.g., "Rimba Construction", "Sentosa Property"
+  documents  Document[]
+  createdAt  DateTime   @default(now())
+}
+
+model Document {
+  id          Int        @id @default(autoincrement())
+  documentRef String     @unique // e.g., "P2607-C-101"
+  title       String     // e.g., "Drainage layout"
+  projectId   Int
+  project     Project    @relation(fields: [projectId], references: [id])
+  revisions   Revision[]
+  createdAt   DateTime   @default(now())
+}
+
+model Revision {
+  id                 Int          @id @default(autoincrement())
+  revisionCode       String       // e.g., "B", "C", "02"
+  isApprovedForIssue Boolean      @default(false) // Prevents sending unapproved drafts
+  filePath           String?      // Optional local path in uploads/
+  documentId         Int
+  document           Document     @relation(fields: [documentId], references: [id])
+  submissions        Submission[]
+  createdAt          DateTime     @default(now())
+
+  @@unique([documentId, revisionCode])
+}
+
+model Submission {
+  id           Int       @id @default(autoincrement())
+  rowRef       String?   // e.g., "R01" from the original register
+  recipient    String?   // e.g., "Rimba Construction"
+  sentDate     DateTime?
+  channel      String    // e.g., "Email", "WhatsApp", "Shared folder"
+  status       String    // e.g., "Draft", "Ready", "Sent", "Approved", "Rejected", "Closed"
+  followUpDate DateTime?
+  owner        String    // e.g., "Aina", "Daniel", "Mei"
+  evidenceRef  String?   // e.g., "E01", "E05; E06"
+  notes        String?   @db.Text
+  revisionId   Int
+  revision     Revision  @relation(fields: [revisionId], references: [id])
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
 }
