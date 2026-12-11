@@ -40,9 +40,9 @@ async function main() {
         });
     }
 
-    const revC101B = await ensureRevision(p2607.id, 'P2607-C-101', 'Drainage layout', 'B', true, 'sample-data/P2607-C-101_RevB.pdf');
-    const revC101C = await ensureRevision(p2607.id, 'P2607-C-101', 'Drainage layout', 'C', false, 'sample-data/P2607-C-101_RevC_DRAFT.pdf');
-    const revS201_02 = await ensureRevision(p2611.id, 'P2611-S-201', 'Foundation drawing', '02', true, 'sample-data/P2611-S-201_Rev02.pdf');
+    const revC101B = await ensureRevision(p2607.id, 'P2607-C-101', 'Drainage layout', 'B', true, 'sample-documents/P2607-C-101_RevB.pdf');
+    const revC101C = await ensureRevision(p2607.id, 'P2607-C-101', 'Drainage layout', 'C', false, 'sample-documents/P2607-C-101_RevC_DRAFT.pdf');
+    const revS201_02 = await ensureRevision(p2611.id, 'P2611-S-201', 'Foundation drawing', '02', true, 'sample-documents/P2611-S-201_Rev02.pdf');
     const revCAL007A = await ensureRevision(p2611.id, 'P2611-CAL-007', 'Calculation note', 'A', true);
     const revC102A = await ensureRevision(p2607.id, 'P2607-C-102', 'Manhole details', 'A', true);
     const revS202_1 = await ensureRevision(p2611.id, 'P2611-S-202', 'Column schedule', '1', true);

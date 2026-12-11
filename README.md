@@ -1,23 +1,50 @@
 # Meranti Document Control
 
-A full-stack document control and submission management system built for tracking engineering drawings, revisions, and client submissions.
+A full-stack document control and submission register web application built with **React (Vite + Tailwind CSS)**, **Node.js / Express (OOP architecture)**, and **MySQL + Prisma 7**.
+
+## Key Features
+- **Submission Register Dashboard**: Filterable register tracking projects, documents, recipients, channels, owners, and submission statuses.
+- **Draft-Blocking Approval Gate**: Enforces business logic on the backend (`SubmissionService`) so unapproved draft revisions (`isApprovedForIssue = false`) cannot be marked as `Sent`.
+- **PDF Drawing Uploads & Preview**: Upload new revision PDFs via `multer` and view both uploaded and sample drawings directly in the browser.
+- **OOP Backend Architecture**: Organized into `Database`, `Services`, `Controllers`, and `App` layers inside `server/src/`.
 
 ## Tech Stack
+- **Frontend**: React, Vite, Tailwind CSS
+- **Backend**: Node.js, Express, Multer, Prisma 7 (`@prisma/adapter-mariadb`)
+- **Database**: MySQL (XAMPP / MariaDB)
 
-- **Frontend:** React.js, Tailwind CSS
-- **Backend:** Node.js, Express
-- **Database & ORM:** MySQL, Prisma
+## Local Setup
 
-## Project Structure
+### 1. Prerequisites
+- Node.js (v18+)
+- XAMPP (with **MySQL** running on port `3306`)
 
-```text
-meranti-doc-control/
-├── client/                  # React.js + Tailwind CSS frontend
-├── server/                  # Node.js + Prisma backend
-│   ├── prisma/
-│   │   ├── schema.prisma    # Database schema
-│   │   ├── migrations/      # Prisma migration history
-│   │   └── seed.js          # Sample projects & documents seeder
-│   ├── uploads/             # Local file storage (gitignored)
-│   └── .env.example         # Environment variable template
-└── README.md
+### 2. Database & Backend (`server/`)
+```powershell
+cd server
+npm install
+```
+
+Create a `server/.env` file with your local MySQL connection string:
+```env
+DATABASE_URL="mysql://root:@localhost:3306/meranti_doc_control"
+PORT=5000
+```
+
+Run the Prisma migrations, generate the client, seed the sample data, and start the API:
+```powershell
+npx prisma migrate dev
+npx prisma generate
+node prisma/seed.js
+npm run dev
+```
+The API will run at `http://localhost:5000`.
+
+### 3. Frontend (`client/`)
+Open a second terminal:
+```powershell
+cd client
+npm install
+npm run dev
+```
+Open the local Vite URL (usually `http://localhost:5173`) in your browser.
