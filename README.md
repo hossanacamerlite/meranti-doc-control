@@ -1,6 +1,6 @@
 # Meranti Document Control
 
-A full-stack document control and submission register web application built with **React (Vite + Tailwind CSS)**, **Node.js / Express (OOP architecture)**, and **MySQL + Prisma 7**.
+A full-stack document control and submission register web application built with **React (Vite + Tailwind CSS)**, **Node.js **, and **MySQL + Prisma 7**.
 
 ## Key Features
 - **Submission Register Dashboard**: Filterable register tracking projects, documents, recipients, channels, owners, and submission statuses.
